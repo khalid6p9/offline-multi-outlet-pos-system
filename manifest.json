@@ -1,0 +1,9 @@
+{
+  "name": "MatrixPOS Professional Starter",
+  "short_name": "MatrixPOS",
+  "start_url": "dashboard.php",
+  "display": "standalone",
+  "background_color": "#f3f4f6",
+  "theme_color": "#111827",
+  "icons": []
+}
