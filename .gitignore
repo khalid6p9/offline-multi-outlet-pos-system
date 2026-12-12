@@ -1,0 +1,52 @@
+# MatrixPOS local configuration and secrets
+/config.php
+/config.local.php
+/config.*.php
+!.config.example.php
+/.env
+/.env.*
+!.env.example
+
+# Local database exports and backup archives
+/backups/**
+!/backups/.htaccess
+!/backups/.gitkeep
+*.sql.gz
+*.sql.zip
+*.dump
+*.bak
+*.backup
+
+# User-uploaded files and generated media
+/uploads/**
+!/uploads/.gitkeep
+!/uploads/products/.gitkeep
+
+# Runtime logs, temporary files, and sessions
+*.log
+/logs/
+/tmp/
+/temp/
+/cache/
+sessions/
+*.session
+*.tmp
+*.swp
+*.swo
+
+# Local development and dependency folders
+/vendor/
+/node_modules/
+/.phpunit.cache/
+.phpunit.result.cache
+
+# IDE and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment overrides
+.php-version
+.envrc
