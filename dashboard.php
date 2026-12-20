@@ -234,6 +234,7 @@ if ($user['role'] === 'super_admin') {
         $sql = 'SELECT COALESCE(SUM(total),0) total FROM sales WHERE company_id=? AND DATE(created_at)=?';
         $params = [$cid, $date];
         if ($scopeTerminalIds) { $sql .= ' AND terminal_id IN (' . implode(',',array_fill(0,count($scopeTerminalIds),'?')) . ')'; $params=array_merge($params,$scopeTerminalIds); } else { $sql.=' AND 1=0'; }
+        if ($date === date('Y-m-d') && $resetAtToday) { $sql .= ' AND created_at > ?'; $params[] = $resetAtToday; }
         $stmt = db()->prepare($sql); $stmt->execute($params);
         $trend[] = ['date'=>$date,'label'=>$label,'total'=>(float)($stmt->fetch()['total'] ?? 0)];
     }
